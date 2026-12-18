@@ -1,0 +1,179 @@
+{
+ "_status": "As used in the 2026-11-14/15 runs: every pad is mode 'none', so the real pull_tactile observation is all zeros. The 5 fingertip pads have a source channel (<tip>_z) ready for calibrate_tactile record + fit; the 4 link2 pads have no sensor on the XHand1.",
+ "hand": "xhand",
+ "obs_term": "pull_tactile",
+ "_how": "fill 'source' with the hand adapter's channel key and set 'mode'; fit gain/offset with calibrate_tactile.py",
+ "pads": [
+  {
+   "body": "left_hand_thumb_rota_tip",
+   "source": "thumb_z",
+   "mode": "none",
+   "gain": 1.0,
+   "offset": 0.0,
+   "axis": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "deadband_N": 0.3,
+   "_sim": {
+    "contact_share": 0.0,
+    "p50_N": 0.0,
+    "p95_N": 0.0
+   },
+   "_todo": "calibrate_tactile record + fit -> mode normal"
+  },
+  {
+   "body": "left_hand_index_rota_tip",
+   "source": "index_z",
+   "mode": "none",
+   "gain": 1.0,
+   "offset": 0.0,
+   "axis": [
+    -0.0838409811258316,
+    0.837588906288147,
+    0.5398291945457458
+   ],
+   "deadband_N": 0.3,
+   "_sim": {
+    "contact_share": 0.11805555555555555,
+    "p50_N": 3.2141897678375244,
+    "p95_N": 7.308591270446777
+   },
+   "_todo": "calibrate_tactile record + fit -> mode normal"
+  },
+  {
+   "body": "left_hand_mid_tip",
+   "source": "mid_z",
+   "mode": "none",
+   "gain": 1.0,
+   "offset": 0.0,
+   "axis": [
+    -0.11972639709711075,
+    0.7189849615097046,
+    0.6846358776092529
+   ],
+   "deadband_N": 0.3,
+   "_sim": {
+    "contact_share": 0.18055555555555555,
+    "p50_N": 3.916131854057312,
+    "p95_N": 14.322458982467651
+   },
+   "_todo": "calibrate_tactile record + fit -> mode normal"
+  },
+  {
+   "body": "left_hand_ring_tip",
+   "source": "ring_z",
+   "mode": "none",
+   "gain": 1.0,
+   "offset": 0.0,
+   "axis": [
+    -0.14155952632427216,
+    0.8294351100921631,
+    0.5403687357902527
+   ],
+   "deadband_N": 0.3,
+   "_sim": {
+    "contact_share": 0.09722222222222222,
+    "p50_N": 5.292648077011108,
+    "p95_N": 13.175001239776611
+   },
+   "_todo": "calibrate_tactile record + fit -> mode normal"
+  },
+  {
+   "body": "left_hand_pinky_tip",
+   "source": "pinky_z",
+   "mode": "none",
+   "gain": 1.0,
+   "offset": 0.0,
+   "axis": [
+    -0.17533577978610992,
+    0.5603218078613281,
+    0.8095041513442993
+   ],
+   "deadband_N": 0.3,
+   "_sim": {
+    "contact_share": 0.0763888888888889,
+    "p50_N": 8.838861465454102,
+    "p95_N": 17.03343439102173
+   },
+   "_todo": "calibrate_tactile record + fit -> mode normal"
+  },
+  {
+   "body": "left_hand_index_rota_link2",
+   "source": null,
+   "mode": "none",
+   "gain": 1.0,
+   "offset": 0.0,
+   "axis": [
+    -0.05446835607290268,
+    0.8624629974365234,
+    0.5031805634498596
+   ],
+   "deadband_N": 0.3,
+   "_sim": {
+    "contact_share": 0.8958333333333334,
+    "p50_N": 18.06374740600586,
+    "p95_N": 20.0
+   },
+   "_note": "XHand1 has no sensor on link2 (5 fingertip sensors only)"
+  },
+  {
+   "body": "left_hand_mid_link2",
+   "source": null,
+   "mode": "none",
+   "gain": 1.0,
+   "offset": 0.0,
+   "axis": [
+    -0.045263051986694336,
+    0.8578587174415588,
+    0.5118883848190308
+   ],
+   "deadband_N": 0.3,
+   "_sim": {
+    "contact_share": 0.8194444444444444,
+    "p50_N": 17.125364303588867,
+    "p95_N": 19.654888343811034
+   },
+   "_note": "XHand1 has no sensor on link2 (5 fingertip sensors only)"
+  },
+  {
+   "body": "left_hand_ring_link2",
+   "source": null,
+   "mode": "none",
+   "gain": 1.0,
+   "offset": 0.0,
+   "axis": [
+    -0.04865400493144989,
+    0.8592394590377808,
+    0.5092547535896301
+   ],
+   "deadband_N": 0.3,
+   "_sim": {
+    "contact_share": 0.8472222222222222,
+    "p50_N": 17.273775100708008,
+    "p95_N": 19.99362688064575
+   },
+   "_note": "XHand1 has no sensor on link2 (5 fingertip sensors only)"
+  },
+  {
+   "body": "left_hand_pinky_link2",
+   "source": null,
+   "mode": "none",
+   "gain": 1.0,
+   "offset": 0.0,
+   "axis": [
+    -0.04039689153432846,
+    0.859429657459259,
+    0.5096555948257446
+   ],
+   "deadband_N": 0.3,
+   "_sim": {
+    "contact_share": 0.8194444444444444,
+    "p50_N": 16.4555082321167,
+    "p95_N": 19.861994647979735
+   },
+   "_note": "XHand1 has no sensor on link2 (5 fingertip sensors only)"
+  }
+ ]
+}

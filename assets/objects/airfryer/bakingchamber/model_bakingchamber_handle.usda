@@ -1,0 +1,220 @@
+#usda 1.0
+(
+    """The stock ArtVIP air fryer with the printable ArtMan basket handle on it, plus a latch.
+
+    Sibling of ../../microwave/microwave_3/model_microwave_3_bighandle.usda, and it does the same
+    five jobs. Read that file first; only the differences are explained here.
+
+    WHY THE HANDLE IS REPLACED: the shipped handle is two prims -- `E_party_6`, a vertical grip post
+    attached to the basket at its TOP ONLY (z 0.130-0.166) and cantilevered down, and `E_handle_5`,
+    a 4.4 mm cosmetic plate on its front. Measured off model_bakingchamber.usd, the post spans root
+    y [-0.1828, -0.1596] for z 0.019-0.130, so there are 28.3 mm of clear gap behind it. The XHand's
+    distal joint2 is 42.2 mm from the fingertip, so 28.3 mm of insertion leaves no joint distal to
+    the contact -- the hand cannot wrap the bar and degrades to a friction pinch. That is the exact
+    failure already measured on the microwave, and the fix is the same: HAND_CLEAR = 50 mm.
+
+    WHAT WITH: ../handle/airfryer_handle.usda, built from airfryer_handle_v1.stl.
+    THE STOCK HANDLE'S OWN SHAPE: a mounting arm at the top of the basket
+    front and a 14 x 26 mm bar hanging 115 mm from it, free at the bottom -- with the slot behind
+    the bar widened from the stock 28 mm to 50 mm so a hand can hook it. The bar cross-section and
+    clearance are the MICROWAVE'S values, deliberately: two appliances gripped the same way is what
+    lets the success-rate difference be attributed to kinematics (revolute door vs prismatic
+    drawer) rather than to handle shape. Two other parts were tried and reverted -- a two-legged
+    bracket and a 220 mm bar lying across the front -- because neither is the air fryer's handle.
+    The XHand's four fingers span 79 mm on a 115 mm bar that is open below, so the hand has +-17 mm
+    along it; the contact pose is solved onto the bar's centre (scripts/solve_contact_pose_appliance.py).
+
+    PLACEMENT: the CAD frame is (x the handle's long axis, +x UP where the arm is; y out of the
+    mounting face; z part depth); the basket's frame is (x width, y depth, z up). The matrix below
+    is that relabelling -- cad x -> basket z, cad y -> basket -y, cad z -> basket x -- and it lands
+    the part:
+
+        mount face (cad y = 0) on the basket's front bezel, root y = -0.1313
+        centred on the basket's front bezel in both x and z; the arm is then 9 mm below the
+            bezel's top edge and the bar's free end 9 mm above its bottom edge
+        the part spans root z 0.0137 -> 0.1588, inside the bezel's 0.0051 -> 0.1674
+        the GRIP point the env aims at is the hanging bar's centre, 15 mm below the part's
+
+    THE INVERSE SCALE IN THAT MATRIX. This is the one real difference from the microwave overlay.
+    The air fryer is spawned at a NON-UNIFORM UsdFileCfg.scale (0.859143, 1.327475, 0.999039), which
+    maps the ArtVIP mesh onto the real PLX-BAF0515ELBK's 229 x 445 x 302 mm. A child of the basket
+    also inherits the basket's own baked diagonal scale (1.331, 1.331, 1.139), so the total scale a
+    handle child sees is (1.143519, 1.766867, 1.137906). The three rows below carry exactly the
+    reciprocal of that, per axis, so the two cancel and the part comes out at its authored size:
+    verified 26.00 x 64.00 x 145.00 mm in world, with the bar's inner face 50.00 mm off the bezel.
+
+    Because the appliance scale is non-uniform, this cancellation only works while the matrix is a
+    pure axis PERMUTATION -- no shear, no rotation off-axis. Do not rotate the handle here. If it
+    has to move, move it with the translation row. And if SCALE changes, these three rows change
+    with it: rerun scripts/check_airfryer_placement.py, which recomputes and asserts them.
+
+    The handle is authored in real metres. Nothing is pre-divided in the CAD script; the
+    compensation lives here.
+
+    ROOT BODY AT THE ASSET ORIGIN. Same trap as the microwave: the source authors the articulation
+    root `bakingChamber_E_body_1` at (-0.0000930, 0.0018633, 0.1565074) inside /root, and Isaac Lab
+    reads init_state.pos as BOTH the spawn translate of this prim and the reset pose of the root
+    BODY. So the asset is translated by -(that), which puts the root body on the origin and moves
+    the basket to (0.0085019, -0.1294544, -0.0762787). Nothing moves relative to anything else and
+    no joint anchor changes: they are all body-to-body and were already relative. Written as full
+    xformOp:transform matrices rather than the microwave's translate ops, because these two bodies
+    carry a baked scale in the same op and overriding only the translation would drop it.
+
+    After compensation the object's lowest point is at z = -0.156507 (-0.156352 once SCALE_Z is
+    applied), so the spawn z is the table top plus 0.156352.
+
+    THE LATCH. The air fryer ships no latch, so one is authored: `FixedJoint_latch`, a sibling of
+    the prismatic joint, body0 = the cabinet, body1 = the basket, with the prismatic joint's own
+    four local pose attributes copied verbatim -- it is the same body pair at the same anchor, so it
+    holds the drawer exactly at q = 0. mdp.events.release_door_latch flips jointEnabled to false
+    once the measured pull exceeds this episode's threshold. Prismatic makes this cleaner than the
+    microwave: the release force is a straight linear force at the handle, with no lever arm.
+
+    THE WORLD WELD. `FixedJoint_bakingChamber` is authored with an EMPTY body0, i.e. welded to the
+    world at an absolute point -- the same defect the microwave asset has, which stacks every cloned
+    environment's appliance on one spot. Deactivated so Isaac Lab creates its own per-env joint.
+
+    THE DRIVE. The prismatic joint ships stiffness 10 / damping 10 / targetPosition -0.30, an
+    acceleration drive that would pull the basket open by itself. targetPosition is zeroed here as
+    belt-and-braces; the env cfg's actuator also sets stiffness 0.
+
+    COLLISION APPROXIMATION: every collider flipped from the stock `sdf` to `convexDecomposition`,
+    for the reason the microwave overlay documents (GPU narrowphase dies at fleet scale on sdf).
+    """
+    defaultPrim = "root"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "root" (
+    prepend apiSchemas = ["MaterialBindingAPI"]
+    prepend references = @./model_bakingchamber.usd@
+)
+{
+    rel material:binding:physics = </root/Looks/contact_material> (
+        bindMaterialAs = "strongerThanDescendants"
+    )
+
+    over "bakingChamber_E_body_1" (
+        prepend apiSchemas = ["PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 3.6
+        matrix4d xformOp:transform = ( (1.331, 0, 0, 0), (0, 1.331, 0, 0), (0, 0, 1.139, 0), (0, 0, 0, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+        over "FixedJoint_bakingChamber" (
+            active = false
+        )
+        {
+        }
+
+        over "P_8fbd77468a5d990"
+        {
+            uniform token physics:approximation = "convexDecomposition"
+        }
+
+        over "E_face_2"
+        {
+            over "P_ee9ddf1acb25b2a1"
+            {
+                uniform token physics:approximation = "convexDecomposition"
+            }
+        }
+
+        over "E_face01_3"
+        {
+            over "P_9e0a911ac8dd8bb3"
+            {
+                uniform token physics:approximation = "convexDecomposition"
+            }
+        }
+    }
+
+    over "bakingChamber_E_basket_4" (
+        prepend apiSchemas = ["PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 0.8
+        matrix4d xformOp:transform = ( (1.331, 0, 0, 0), (0, 1.331, 0, 0), (0, 0, 1.139, 0), (0.0085019, -0.1294544, -0.0762787, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+        over "PrismaticJoint_bakingChamber"
+        {
+            float drive:linear:physics:targetPosition = 0
+            float physics:lowerLimit = -0.2326
+            float physics:upperLimit = 0
+        }
+
+        def PhysicsFixedJoint "FixedJoint_latch"
+        {
+            rel physics:body0 = </root/bakingChamber_E_body_1>
+            rel physics:body1 = </root/bakingChamber_E_basket_4>
+            float physics:breakForce = 1e20
+            float physics:breakTorque = 1e20
+            bool physics:collisionEnabled = 0
+            bool physics:excludeFromArticulation = 1
+            bool physics:jointEnabled = 1
+            point3f physics:localPos0 = (0.0063876035, -0.09726101, -0.06696989)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        over "P_36b4d5964d804bb3"
+        {
+            uniform token physics:approximation = "convexDecomposition"
+        }
+
+        over "E_basket001_8"
+        {
+            over "P_de7b95372f4d3dd6"
+            {
+                uniform token physics:approximation = "convexDecomposition"
+            }
+        }
+
+        over "E_party_7"
+        {
+            over "P_c856ed0db1954cc5"
+            {
+                uniform token physics:approximation = "convexDecomposition"
+            }
+        }
+
+        over "E_party_6" (
+            active = false
+        )
+        {
+        }
+
+        over "E_handle_5" (
+            active = false
+        )
+        {
+        }
+
+        def "big_handle" (
+            prepend references = @../handle/airfryer_handle.usda@
+        )
+        {
+            matrix4d xformOp:transform = ( (0, 0, 0.878807951, 0), (0, -0.565973042, 0, 0), (0.87449304, 0, 0, 0), (-0.0180130177, -0.00281660398, 0.00531549752, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def "Looks"
+    {
+        def Material "contact_material" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 1
+            float physics:restitution = 0
+            float physics:staticFriction = 1
+            custom token physxMaterial:frictionCombineMode = "min"
+            custom token physxMaterial:restitutionCombineMode = "min"
+        }
+    }
+}
+

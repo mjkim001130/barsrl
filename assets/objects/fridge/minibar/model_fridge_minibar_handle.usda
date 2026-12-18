@@ -1,0 +1,288 @@
+#usda 1.0
+(
+    """A Midea MDRD86FGO01 44 L mini bar fridge, with the printable ArtMan handle on it.
+
+    Sibling of ../../microwave/microwave_3/model_microwave_3_bighandle.usda and
+    ../../airfryer/bakingchamber/model_bakingchamber_handle.usda. Read the microwave one first;
+    only the differences are explained here.
+
+    WHAT THE STOCK ASSET IS. ArtVIP has no single-door fridge -- all ten of its refrigerators are
+    1.7-2.0 m two-door units. What it does have, and the only one in 454 articulated assets, is a
+    plain box with exactly one side-hinged door and nothing else articulated: IKEA's EKET
+    35x35x35 cabinet. Structurally it is microwave_3 without the microwave -- door on the -y face,
+    hinge on the -x edge, axis Z, limits -90..0, cabinet is the articulation root -- which is why
+    the task graph can be re-pointed at it rather than forked. The stock file is copied in as
+    ./model_fridge_minibar.usd, unmodified.
+
+    THE SIZE. The real unit is 472 (w) x 450 (d) x 492 (h) mm against the stock 350 mm cube, so
+    SCALE = (1.34857143, 1.28571429, 1.40571429). Non-uniform, and that is the number every other
+    number here follows from.
+
+    WHERE THE SCALE IS AUTHORED, and why it is not where the air fryer puts it. The air fryer is
+    spawned at a non-uniform `UsdFileCfg.scale` and its overlay cancels that scale again with
+    three reciprocal rows in the handle's transform. That works, but it leaves a scale sitting
+    between two rigid bodies and the joint that connects them -- and whether PhysX multiplies a
+    joint's `physics:localPos0` by body0's scale is a parser question, not a documented one. Get it
+    wrong and body0's anchor and body1's anchor disagree by 70 mm, which PhysX resolves by snapping
+    the door somewhere on the first step.
+
+    So the scale is authored on the GEOMETRY prims only: the five Xforms under the cabinet and the
+    single mesh under the door, each with its own translate scaled to match, so every child scales
+    about its parent body's origin. No rigid body and no joint frame carries a scale. Therefore:
+
+        every physics frame in this asset is already in real metres
+        the handle needs NO reciprocal rows -- it is authored in metres and placed in metres
+        the env cfg spawns this at scale 1.0, like the microwave, NOT like the air fryer
+
+    scripts/check_fridge_placement.py derives every hard-coded number below from the stock asset
+    and asserts them against this composed stage. Change SPEC_MM there, rerun with --print, paste.
+
+    THE HANDLE is ../../microwave/handle/microwave_handle.usda verbatim -- the same 232 mm part,
+    the same STL that goes to the slicer, the same one on the microwave. Two appliances gripped by
+    the same part is what lets a success-rate difference be attributed to the appliance rather than
+    to handle shape. Placed from two tape measurements on the bench unit:
+
+        25 mm  from the door's free (+x, non-hinge) vertical edge to the handle's near face
+        100 mm from the appliance's bottom to the handle's lower end
+
+    Mounted vertically on the door's -y face, hinge on the left as you face it and the handle on
+    the right, which is how the bench unit is set up. Those two numbers live in the check script;
+    re-measure and change them there.
+
+    MASS: 14.0 kg all in, the real unit, split 11.5 cabinet / 2.5 door -- the door is an insulated
+    slab with a gasket, the cabinet carries the compressor, the condenser and the liner. Only
+    `physics:mass` is authored; centre of mass and inertia stay derived from the geometry, as on
+    both other appliances. PhysicsMassAPI is APPLIED, not merely authored: the air fryer measured
+    what happens otherwise, which is that PhysX ignores the attribute and derives 9.4 kg from the
+    collision volume.
+
+    THIS BREAKS THE BIMANUAL INEQUALITY AND THE ENV CFG MUST BE RE-TUNED. The task exists in the
+    band where a one-handed pull slides the appliance:
+
+        mu * M * g = 0.3 * 14.0 * 9.81 = 41.2 N   vs   LATCH_FORCE_THRESHOLD = 38.0 N
+
+    At the microwave's 8.51 kg that product is 25.0 N and the latch wins, so the second hand is
+    load-bearing. At 14 kg the fridge holds itself and one arm opens it. Either the fridge's latch
+    threshold goes up (a magnetic gasket on a unit this size measures roughly 50-70 N, so this is
+    the honest fix) or the fridge is deliberately the single-arm control. Decide before training;
+    it is not a property of this file.
+
+    THE LATCH. The stock cabinet ships none, so `FixedJoint_latch` is authored, body pair and
+    anchor copied verbatim from the hinge. `excludeFromArticulation` is load-bearing, not
+    cosmetic -- see the air fryer overlay, which measured the articulation coming up with the door
+    DOF gone entirely when a second joint closed a loop inside it.
+
+    THE DRIVE. The stock hinge ships an acceleration drive at targetPosition -90, i.e. a door that
+    swings itself fully open on the first step. Zeroed here; the env cfg's actuator also sets
+    stiffness 0.
+
+    THE WORLD WELD. `FixedJoint` under the cabinet has an EMPTY body0 -- welded to the world at an
+    absolute point, which stacks every cloned environment's appliance on one spot. Same defect as
+    both other appliances, deactivated the same way.
+
+    THE WALL RAIL. `E_EKET_Suspension_rail_35cm_9` is IKEA's wall-mount bracket. Deactivated: a
+    fridge does not have one, and it is also the one part that pokes 1.5 mm out the back of the
+    nominal 350 mm cube, so dropping it makes SCALE exact on all three axes.
+
+    COLOUR. The stock cabinet is walnut-effect laminate; the real appliance is white. Every visible
+    mesh is re-bound to `artman_white` below, and the handle -- which ships with no material at all
+    -- to `artman_handle_black`. Binding is overridden rather than the stock materials edited,
+    because the stock ones drive their diffuse from a texture that would outrank an authored colour.
+
+    COLLISION APPROXIMATION: every collider flipped from the stock `sdf` to `convexDecomposition`,
+    for the reason the microwave overlay documents (GPU narrowphase dies at fleet scale on sdf).
+
+    RESTITUTION: the stock physics materials ship 0.4, which bounces a 14 kg appliance on reset.
+    Zeroed. Friction is left alone: the table spawns `friction_combine_mode=\"min\"` at 0.3/0.25 and
+    this asset's 0.5/0.3 sits above it, so the table's numbers are the ones that apply -- exactly
+    the situation the microwave is already in.
+    """
+    defaultPrim = "root"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "root" (
+    prepend apiSchemas = ["MaterialBindingAPI"]
+    prepend references = @./model_fridge_minibar.usd@
+)
+{
+    rel material:binding:physics = </root/Looks/contact_material> (
+        bindMaterialAs = "strongerThanDescendants"
+    )
+
+    over "materials"
+    {
+        def Material "artman_white"
+        {
+            token outputs:surface.connect = </root/materials/artman_white/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.92, 0.92, 0.92)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.45
+                token outputs:surface
+            }
+        }
+
+        def Material "artman_handle_black"
+        {
+            token outputs:surface.connect = </root/materials/artman_handle_black/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.11, 0.11, 0.12)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.6
+                token outputs:surface
+            }
+        }
+    }
+
+    over "E_EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm_2" (
+        prepend apiSchemas = ["PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 11.5
+
+        over "FixedJoint" (
+            active = false
+        )
+        {
+        }
+
+        over "E_EKET_Suspension_rail_35cm_9" (
+            active = false
+        )
+        {
+        }
+
+        over "E_part2_11"
+        {
+            float3 xformOp:scale = (1.3485714, 1.2857143, 1.4057143)
+
+            over "P_12"
+            {
+                rel material:binding = </root/materials/artman_white>
+                uniform token physics:approximation = "convexDecomposition"
+            }
+        }
+
+        over "E_tabletop_12"
+        {
+            float3 xformOp:scale = (1.3485714, 1.2857143, 1.4057143)
+            double3 xformOp:translate = (0.00000134857143, -0.00000128571429, 0.478803857)
+
+            over "P_13"
+            {
+                rel material:binding = </root/materials/artman_white>
+                uniform token physics:approximation = "convexDecomposition"
+            }
+        }
+
+        over "E_EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm_2Geo"
+        {
+            float3 xformOp:scale = (1.3485714, 1.2857143, 1.4057143)
+
+            over "P_9"
+            {
+                rel material:binding = </root/materials/artman_white>
+                # A BOX, not the decomposition: this is the prim that stands on the table, and the
+                # hulls the decomposition put under it meet the worktop at an angle. Vertical
+                # equilibrium still sums to m g, but the friction budget is mu * sum|N_i| over those
+                # tilted faces rather than mu * |sum N_i|, so the base held 1.42x its Coulomb cone
+                # (measured 2026-09-18: sliding at 30-80 mm/s the contact realised F_t/(mu N) =
+                # 1.38-1.48 where the microwave's flat Cube reads exactly the 0.85 dynamic ratio).
+                # That is what `task.SLIP_ETA` = 1.47 was measuring -- the collider, not the material.
+                # With a box the same test reads 0.83-0.84 and Coulomb holds.
+                uniform token physics:approximation = "boundingCube"
+            }
+        }
+
+        over "E_part1_4"
+        {
+            float3 xformOp:scale = (1.3485714, 1.2857143, 1.4057143)
+            double3 xformOp:translate = (-0.181792958, -0.212147614, 0.246001265)
+
+            over "P_11"
+            {
+                rel material:binding = </root/materials/artman_white>
+                uniform token physics:approximation = "convexDecomposition"
+            }
+        }
+    }
+
+    over "E_door_3" (
+        prepend apiSchemas = ["PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 2.5
+        double3 xformOp:translate = (-0.201575826, -0.219680614, 0.246001406)
+
+        over "P_14"
+        {
+            rel material:binding = </root/materials/artman_white>
+            uniform token physics:approximation = "convexDecomposition"
+            float3 xformOp:scale = (1.3485714, 1.2857143, 1.4057143)
+            uniform token[] xformOpOrder = ["xformOp:scale"]
+        }
+
+        over "RevoluteJoint_middle"
+        {
+            float drive:angular:physics:targetPosition = 0
+            point3f physics:localPos0 = (-0.20157583, -0.2196806, 0.24600141)
+        }
+
+        def PhysicsFixedJoint "FixedJoint_latch"
+        {
+            rel physics:body0 = </root/E_EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm_2>
+            rel physics:body1 = </root/E_door_3>
+            float physics:breakForce = 1e20
+            float physics:breakTorque = 1e20
+            bool physics:collisionEnabled = 0
+            bool physics:excludeFromArticulation = 1
+            bool physics:jointEnabled = 1
+            point3f physics:localPos0 = (-0.20157583, -0.2196806, 0.24600141)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def "big_handle" (
+            prepend references = @../../microwave/handle/microwave_handle.usda@
+        )
+        {
+            rel material:binding = </root/materials/artman_handle_black>
+            matrix4d xformOp:transform = ( (0, 0, 1, 0), (0, -1, 0, 0), (1, 0, 0, 0), (0.357047767, -0.000185412862, -0.0300014057, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    over "PhysicsMaterial"
+    {
+        float physics:restitution = 0
+    }
+
+    over "PhysicsMaterial_01"
+    {
+        float physics:restitution = 0
+    }
+
+    def "Looks"
+    {
+        def Material "contact_material" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 1
+            float physics:restitution = 0
+            float physics:staticFriction = 1
+            custom token physxMaterial:frictionCombineMode = "min"
+            custom token physxMaterial:restitutionCombineMode = "min"
+        }
+    }
+}
+

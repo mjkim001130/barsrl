@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# training and evaluation outputs
+logs/
+outputs/
+wandb/
+/videos/
+
+# real-robot recordings and local builds
+runs/
+runs_deploy/
+runs_tracker/
+cpp/build*/
+.venv*/
+
+# editors
+.vscode/
+.idea/
+tag_check/

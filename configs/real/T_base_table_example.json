@@ -1,0 +1,9 @@
+{
+ "_note": "Orientation of a worktop AprilTag (id 2) in the robot root frame (+x from the table toward the robots, +y toward the Panda, +z up), for object_state_tracker run --table-id 2 --T-base-table <this file>. Valid for the tag lying flat, face up, with the top of the printed tag pointing toward the robots: then tag x = root +y, tag y = root +x, tag z = root -z (an AprilTag's z axis points into the tag). Only the rotation is used; the translation can stay 0. Derived from the detector's frame convention, not measured: confirm with the sign checks in docs/real_robot.md.",
+ "T_base_table": [
+  [0.0, 1.0, 0.0, 0.0],
+  [1.0, 0.0, 0.0, 0.0],
+  [0.0, 0.0, -1.0, 0.0],
+  [0.0, 0.0, 0.0, 1.0]
+ ]
+}

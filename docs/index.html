@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BARS-RL — ICLR 2027</title>
+  <meta name="description" content="BARS-RL: Bimanual Articulated-Object Manipulation under Resistance with Stabilization (ICLR 2027)">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<!-- Minimal Sticky Topbar -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#">
+      BARS-RL <span class="brand-pill">ICLR 2027</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#challenge">Formulation</a>
+      <a href="#method">Method</a>
+      <a href="#real-robot">Real Robot</a>
+      <a href="#results">Results</a>
+      <a href="#qa">Q&amp;A</a>
+      <a href="#bibtex">Citation</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <h1 class="text-title">BARS-RL</h1>
+    <p class="text-subtitle">
+      Bimanual Articulated-Object Manipulation under Resistance with Stabilization
+    </p>
+
+    <div class="venue-row">
+      <img class="iclr-logo" src="static/images/iclr_logo.png" alt="ICLR">
+      <span>2027</span>
+    </div>
+
+    <ul class="list-inline author-list">
+      <li><a class="author-name author-link" href="https://mjkim001130.github.io" target="_blank" rel="noopener">Minjae Kim<sup>*</sup></a><span class="author-affil">DGIST</span></li>
+      <li><span class="author-name">Junhyeok Lee<sup>*</sup></span><span class="author-affil">DGIST</span></li>
+      <li><span class="author-name">John Prada</span><span class="author-affil">DGIST</span></li>
+      <li><span class="author-name">Junhan Jeong</span><span class="author-affil">DGIST</span></li>
+      <li><span class="author-name">Chanmi Park</span><span class="author-affil">ETRI</span></li>
+      <li><a class="author-name author-link" href="https://robin.dgist.ac.kr" target="_blank" rel="noopener">Yongseok Lee<sup>&dagger;</sup></a><span class="author-affil">DGIST</span></li>
+    </ul>
+    <p class="author-note">
+      <sup>*</sup>Equal contribution &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Corresponding author
+    </p>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="static/bars_rl_iclr2027.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Paper (PDF)
+      </a>
+      <a class="btn" href="https://github.com/mjkim001130/barsrl" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        Code
+      </a>
+      <a class="btn" href="#real-robot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Videos
+      </a>
+      <a class="btn" href="#bibtex">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        BibTeX
+      </a>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">83.5%</div>
+        <div class="stat-label">Avg. Sim Success ($\rho \ge 1.25$)<br>+38.4 pts over best baseline</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">19 / 20</div>
+        <div class="stat-label">Real-Robot Trials Succeeded<br>vs. 0 / 20 for Single-Arm</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">$> 92\%$</div>
+        <div class="stat-label">New ArtVIP Objects<br>No reward or hyperparam tuning</div>
+      </div>
+    </div>
+
+    <div class="teaser-card">
+      <video controls autoplay loop muted playsinline preload="metadata">
+        <source src="static/videos/teaser_airfryer.mp4" type="video/mp4">
+      </video>
+      <div class="teaser-caption">
+        <b>Real-robot comparison (1&times; speed):</b> Opening an unanchored air fryer with an unknown latch breakaway force. Single-arm pulling drags the entire appliance across the table before the basket releases, whereas <b>BARS-RL</b> coordinates a support arm to press the body while the task arm pulls past breakaway.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Overview -->
+<section id="overview" class="section">
+  <div class="container">
+    <h1 class="section-h1">Overview</h1>
+    <ul class="content-list">
+      <li>
+        <b>Unanchored articulated objects under opening resistance.</b> Household appliances such as microwaves, mini fridges, and air fryers rest unanchored on a table and stay closed until the pull exceeds an unknown breakaway force $F_{\text{res}}$. Pulling below $F_{\text{res}}$ leaves the door closed, while pulling above it can drag the entire body toward the robot.
+      </li>
+      <li>
+        <b>Single policy, unobserved physics.</b> Without observing $F_{\text{res}}$, base friction $\mu_{\text{b}}$, or mass $m$, <b>BARS-RL</b> trains a single policy that allocates hybrid position/force commands between a task arm (pull) and a support arm (press) from proprioceptive, wrist F/T, tactile, and object-state feedback.
+      </li>
+      <li>
+        <b>Pre-slip stabilization &amp; physics-organized curriculum.</b> A base-slip cost $c_{\text{base}}$ penalizes contact forces near the slip boundary before the body moves, and a curriculum organized by the resistance-to-friction ratio $\rho$ scales smoothly from anchored articulation to high-$\rho$ bimanual stabilization.
+      </li>
+    </ul>
+
+    <figure class="figure-card">
+      <img src="static/images/fig1_overview.png" alt="Conceptual overview of BARS-RL">
+      <figcaption>
+        <b>Figure 1: Conceptual overview of BARS-RL.</b> BARS-RL allocates force between a task arm that opens the door and a support arm that presses the object to hold it in place, even when the resistance is unknown (top). The two arms press and pull until the closure breaks away, and the task arm then opens the door (bottom).
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Challenge / Formulation -->
+<section id="challenge" class="section tinted">
+  <div class="container">
+    <h1 class="section-h1">Force Allocation &amp; the Ratio $\rho$</h1>
+    <p class="section-lead">
+      A single dimensionless quantity governs when base friction suffices and when bimanual support is required.
+    </p>
+
+    <div class="split-2">
+      <div>
+        <ul class="content-list">
+          <li>
+            Each task instance is parameterized by unobserved physics $\zeta = (F_{\text{res}}, \mu_{\text{b}}, m)$: breakaway force, base friction coefficient, and mass.
+          </li>
+          <li>
+            Pressing down with support normal force $F_{\text{s}}^{n}$ raises the base normal load to $N_{\text{b}} = mg + F_{\text{s}}^{n}$. Against net opening-direction load $F_T \le F_{\text{pull}}$, the <b>base-slip margin</b> is:
+          </li>
+        </ul>
+        <div class="eq-box">
+          $$\delta_{\text{b}} = \mu_{\text{b}} N_{\text{b}} - F_T, \qquad \rho = \frac{F_{\text{res}}}{F_{\text{slip}}} = \frac{F_{\text{res}}}{\mu_{\text{b}} m g}$$
+        </div>
+        <div class="block-statement">
+          <div>$\rho < 1$: base friction alone suffices</div>
+          <div>$\rho > 1$: support arm must press with $F_{\text{s}}^{n} > mg(\rho - 1)$</div>
+        </div>
+        <p style="margin: 0; font-size: 15.5px; color: var(--fg-secondary);">
+          Because $\rho$ compares opening resistance directly against unassisted slip capacity across objects of different mass and friction, we use $\rho = 1$ as the regime boundary and organize the RL curriculum around it.
+        </p>
+      </div>
+
+      <figure class="figure-card">
+        <img src="static/images/fig2_ratio.png" alt="Resistance-to-friction ratio rho">
+        <figcaption>
+          <b>Figure 2: Resistance-to-friction ratio.</b> Base friction resists the pull when $\rho < 1$, whereas support pressing is required when $\rho > 1$.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Method -->
+<section id="method" class="section">
+  <div class="container">
+    <h1 class="section-h1">Method</h1>
+    <p class="section-lead">
+      Combining a discrete breakaway model, pre-slip stabilization rewards, asymmetric actor&ndash;critic training, and a 3-phase $\rho$-curriculum.
+    </p>
+
+    <div class="grid three" style="margin-bottom: 24px;">
+      <div class="info-card">
+        <span class="card-tag">1. Breakaway Model</span>
+        <h3>Opening Resistance</h3>
+        <p>
+          Latches, detents, and magnetic seals are modeled by a breakaway force $F_{\text{res}}$. While engaged, a fixed joint transmits the full pull to the body; the closure releases abruptly once $F_{\text{pull}}(t) > F_{\text{res}}$:
+        </p>
+        <div class="card-eq">
+          $$F_{\text{pull}}(t) = \langle \bar{\mathbf{f}}_{\text{w}}(t),\, \hat{\mathbf{a}}(q_t) \rangle$$
+        </div>
+      </div>
+      <div class="info-card">
+        <span class="card-tag">2. Stabilization Reward</span>
+        <h3>Pre-Slip Signal ($c_{\text{base}}$)</h3>
+        <p>
+          With friction utilization $u_{\text{b}} = F_T / (\mu_{\text{b}} N_{\text{b}})$ and safety factor $\kappa < 1$, the base-slip cost penalizes approaching the slip boundary <i>before</i> displacement accumulates, paired with $r_{\text{sup}}$:
+        </p>
+        <div class="card-eq">
+          $$c_{\text{base}} = \operatorname{clip}\!\left(\frac{u_{\text{b}} - \kappa}{1 - \kappa},\, 0,\, 1\right)$$
+        </div>
+      </div>
+      <div class="info-card">
+        <span class="card-tag">3. $\rho$-Curriculum</span>
+        <h3>Physics-Ordered Stages</h3>
+        <p>
+          Rather than scheduling $F_{\text{res}}$ directly, we sample $\rho \sim \mathcal{U}(\mathcal{R}_s)$ across anchored ($\alpha_0 = 1$), unanchored ($\rho < 1$), and full ($\rho \in [0.4, 2.0]$) stages:
+        </p>
+        <div class="card-eq">
+          $$F_{\text{res}} = \rho\, F_{\text{slip}}(m, \mu_{\text{b}})$$
+        </div>
+      </div>
+    </div>
+
+    <figure class="figure-card" style="margin-bottom: 22px;">
+      <img src="static/images/fig3_pipeline.png" alt="Pipeline of BARS-RL">
+      <figcaption>
+        <b>Figure 3: Pipeline of BARS-RL.</b> A single policy maps proprioceptive, wrist F/T, tactile, and object-state observations to 25-D hybrid position/force commands. Only the asymmetric critic observes $(F_{\text{res}}, \mu_{\text{b}}, m)$, $\delta_{\text{b}}$, and base-contact force during training.
+      </figcaption>
+    </figure>
+
+    <figure class="figure-card">
+      <img src="static/images/fig4_curriculum.png" alt="Curriculum phases">
+      <figcaption>
+        <b>Figure 4: Curriculum phases.</b> Phase 0 learns anchored articulation ($\alpha_0 = 1$); Phase 1 transitions to unanchored episodes with $\rho \in [0.1, 0.5]$ ($\alpha_s \to 0$); Phase 2 trains on the full range $\rho \in [0.4, 2.0]$ with observation noise so one policy handles both $\rho < 1$ and $\rho > 1$.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Real-Robot Experiments -->
+<section id="real-robot" class="section tinted">
+  <div class="container">
+    <h1 class="section-h1">Real-Robot Experiments</h1>
+    <p class="section-lead">
+      Zero-shot sim-to-real deployment across two unanchored appliances (all videos at 1&times; speed).
+    </p>
+
+    <div class="meta-strip">
+      <div class="meta-chip"><b>Task Arm:</b> Franka FR3 + XHand1</div>
+      <div class="meta-chip"><b>Support Arm:</b> Franka Panda + Inspire RH56 FTP</div>
+      <div class="meta-chip"><b>Wrench Estimation:</b> Momentum observer from joint torques</div>
+      <div class="meta-chip"><b>Overall:</b> BARS-RL 19/20 vs. Single-arm 0/20</div>
+    </div>
+
+    <h2 class="section-h2">
+      Microwave (Revolute Door)
+      <span class="pill pill-ok">BARS-RL: 9/10</span>
+      <span class="pill pill-fail">Single-arm: 0/10</span>
+    </h2>
+    <div class="grid two">
+      <figure class="video-card">
+        <video src="static/videos/microwave_single_arm.mp4" controls autoplay loop muted playsinline preload="metadata"></video>
+        <figcaption>
+          <span>Single-arm policy</span>
+          <span class="pill pill-fail">Failure (0/10)</span>
+        </figcaption>
+      </figure>
+      <figure class="video-card">
+        <video src="static/videos/microwave_ours.mp4" controls autoplay loop muted playsinline preload="metadata"></video>
+        <figcaption>
+          <span>BARS-RL (Ours)</span>
+          <span class="pill pill-ok">Success (9/10)</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h2 class="section-h2">
+      Air Fryer (Prismatic Basket)
+      <span class="pill pill-ok">BARS-RL: 10/10</span>
+      <span class="pill pill-fail">Single-arm: 0/10</span>
+    </h2>
+    <div class="grid two">
+      <figure class="video-card">
+        <video src="static/videos/airfryer_single_arm.mp4" controls autoplay loop muted playsinline preload="metadata"></video>
+        <figcaption>
+          <span>Single-arm policy</span>
+          <span class="pill pill-fail">Failure (0/10)</span>
+        </figcaption>
+      </figure>
+      <figure class="video-card">
+        <video src="static/videos/airfryer_ours.mp4" controls autoplay loop muted playsinline preload="metadata"></video>
+        <figcaption>
+          <span>BARS-RL (Ours)</span>
+          <span class="pill pill-ok">Success (10/10)</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Quantitative Results & Simulation -->
+<section id="results" class="section">
+  <div class="container">
+    <h1 class="section-h1">Simulation Results &amp; Analysis</h1>
+    <p class="section-lead">
+      Success rates (%) on three unanchored appliances (5 seeds &times; 1,024 envs per RL method), closure physics validation, ablations, and generalization to new objects.
+    </p>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">Method</th>
+            <th class="group-head" colspan="2">Microwave</th>
+            <th class="group-head" colspan="2">Mini Fridge</th>
+            <th class="group-head" colspan="2">Air Fryer</th>
+            <th class="group-head" colspan="2">Avg.</th>
+          </tr>
+          <tr>
+            <th>$\rho < 1.25$</th>
+            <th>$\rho \ge 1.25$</th>
+            <th>$\rho < 1.25$</th>
+            <th>$\rho \ge 1.25$</th>
+            <th>$\rho < 1.25$</th>
+            <th>$\rho \ge 1.25$</th>
+            <th>$\rho < 1.25$</th>
+            <th>$\rho \ge 1.25$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>ACT</td><td>47.3</td><td>33.5</td><td>27.7</td><td>9.8</td><td>20.6</td><td>11.7</td><td>31.9</td><td>18.3</td></tr>
+          <tr><td>ACT w/ F/T</td><td>50.9</td><td>30.0</td><td>30.8</td><td>8.6</td><td>24.1</td><td>11.9</td><td>35.3</td><td>16.8</td></tr>
+          <tr><td>ACT w/ F/T w/ Tactile</td><td>48.0</td><td>18.4</td><td>25.4</td><td>8.2</td><td>24.6</td><td>9.4</td><td>32.7</td><td>12.0</td></tr>
+          <tr><td>Diffusion Policy</td><td>50.9</td><td>28.7</td><td>37.6</td><td>15.4</td><td>37.0</td><td>21.6</td><td>41.8</td><td>21.9</td></tr>
+          <tr><td>Diffusion Policy w/ F/T</td><td>66.6</td><td>38.2</td><td>51.1</td><td>14.8</td><td>75.0</td><td>60.1</td><td>64.2</td><td>37.7</td></tr>
+          <tr><td>Diffusion Policy w/ F/T w/ Tactile</td><td>58.6</td><td>22.7</td><td>45.7</td><td>19.9</td><td>79.3</td><td>53.9</td><td>61.2</td><td>32.2</td></tr>
+          <tr><td>VoxAct-B</td><td>69.9</td><td>40.6</td><td>26.2</td><td>12.1</td><td>18.4</td><td>14.5</td><td>38.2</td><td>22.4</td></tr>
+          <tr><td>VoxAct-B w/ F/T</td><td>75.0</td><td>62.1</td><td>44.1</td><td>21.9</td><td>55.9</td><td>51.2</td><td>58.3</td><td>45.1</td></tr>
+          <tr><td>VoxAct-B w/ F/T w/ Tactile</td><td>70.7</td><td>54.7</td><td>27.0</td><td>11.7</td><td>37.9</td><td>33.6</td><td>45.2</td><td>33.3</td></tr>
+          <tr class="row-sep">
+            <td>Fixed-force bimanual controller</td>
+            <td>32.0<span class="std">&plusmn;1.8</span></td><td>15.7<span class="std">&plusmn;0.8</span></td>
+            <td>61.5<span class="std">&plusmn;2.9</span></td><td>38.1<span class="std">&plusmn;2.4</span></td>
+            <td>26.1<span class="std">&plusmn;1.2</span></td><td>17.7<span class="std">&plusmn;1.7</span></td>
+            <td>39.9</td><td>23.8</td>
+          </tr>
+          <tr>
+            <td>Single-arm</td>
+            <td><b>98.8</b><span class="std">&plusmn;0.4</span></td><td>39.5<span class="std">&plusmn;2.5</span></td>
+            <td><b>98.8</b><span class="std">&plusmn;0.5</span></td><td>31.8<span class="std">&plusmn;1.2</span></td>
+            <td>93.5<span class="std">&plusmn;1.8</span></td><td>17.1<span class="std">&plusmn;1.3</span></td>
+            <td><b>97.0</b></td><td>29.5</td>
+          </tr>
+          <tr class="row-ours">
+            <td>BARS-RL (Ours)</td>
+            <td>91.9<span class="std">&plusmn;1.1</span></td><td>85.3<span class="std">&plusmn;2.0</span></td>
+            <td>81.2<span class="std">&plusmn;4.1</span></td><td>68.4<span class="std">&plusmn;3.3</span></td>
+            <td>97.3<span class="std">&plusmn;0.7</span></td><td>96.7<span class="std">&plusmn;0.6</span></td>
+            <td>90.1</td><td>83.5</td>
+          </tr>
+          <tr class="row-oracle">
+            <td>Oracle-physics actor ($\zeta$ observed)</td>
+            <td>94.6<span class="std">&plusmn;2.3</span></td><td>94.7<span class="std">&plusmn;2.8</span></td>
+            <td>86.2<span class="std">&plusmn;2.5</span></td><td>77.2<span class="std">&plusmn;5.5</span></td>
+            <td>98.3<span class="std">&plusmn;1.1</span></td><td>98.2<span class="std">&plusmn;1.4</span></td>
+            <td>93.0</td><td>90.0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-h2">Simulation Rollouts <span class="pill pill-blue">Isaac Lab</span></h2>
+    <div class="grid three" style="margin-bottom: 18px;">
+      <figure class="video-card">
+        <video src="static/videos/sim_microwave.mp4" controls autoplay loop muted playsinline preload="metadata"></video>
+        <figcaption><span>Microwave</span><span class="pill pill-blue">85.3%</span></figcaption>
+      </figure>
+      <figure class="video-card">
+        <video src="static/videos/sim_minifridge.mp4" controls autoplay loop muted playsinline preload="metadata"></video>
+        <figcaption><span>Mini Fridge</span><span class="pill pill-blue">68.4%</span></figcaption>
+      </figure>
+      <figure class="video-card">
+        <video src="static/videos/sim_airfryer.mp4" controls autoplay loop muted playsinline preload="metadata"></video>
+        <figcaption><span>Air Fryer</span><span class="pill pill-blue">96.7%</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="grid two">
+      <figure class="video-card">
+        <video src="static/videos/sim_cabinet.mp4" controls autoplay loop muted playsinline preload="metadata"></video>
+        <figcaption><span>Cabinet &mdash; ArtVIP (Prismatic)</span><span class="pill pill-blue">92.7%</span></figcaption>
+      </figure>
+      <figure class="video-card">
+        <video src="static/videos/sim_oven.mp4" controls autoplay loop muted playsinline preload="metadata"></video>
+        <figcaption><span>Oven &mdash; ArtVIP (Revolute)</span><span class="pill pill-blue">92.2%</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Q&A Section (Section 5.3) -->
+<section id="qa" class="section tinted">
+  <div class="container">
+    <h1 class="section-h1">Q&amp;A Analysis</h1>
+    <p class="section-lead">
+      Examining the breakaway model, support-arm necessity, $\rho$-curriculum, base-slip cost, and generalization to new objects (Section 5.3 of the paper).
+    </p>
+
+    <div class="qa-list">
+      <!-- Q1 -->
+      <div class="qa-card">
+        <h3 class="qa-q"><span class="qa-badge">Q1</span> How closely does the breakaway model match real closures?</h3>
+        <div class="qa-body">
+          <p class="qa-answer">
+            <b>A:</b> The breakaway model reproduces the behavior of real closures, where the pull force builds up gradually and drops abruptly upon release. We slowly pulled the handles of all three real appliances with a robot arm while estimating pull force from joint torques, and replayed the same pull in simulation (5 trials each). Both mechanical latches (microwave, air fryer) and the magnetically latched mini fridge snap open at release, matching the sharp drop of our discrete breakaway model.
+          </p>
+          <figure class="figure-card">
+            <img src="static/images/fig6_breakaway.png" alt="Breakaway model vs real closures">
+            <figcaption><b>Figure 6:</b> Measured real pull force vs. simulated breakaway model across all three appliances.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="qa-card">
+        <h3 class="qa-q"><span class="qa-badge">Q2</span> Is the support arm necessary?</h3>
+        <div class="qa-body">
+          <p class="qa-answer">
+            <b>A:</b> Yes, once $\rho > 1$ causes the object body to slide beyond the task tolerance. Evaluating BARS-RL against a single-arm policy over $\rho \in [0.75, 2.0]$, single-arm performs slightly better at low $\rho$ where base friction suffices, becomes comparable at $\rho = 1.25$, and collapses at $\rho = 1.5$ (11% on microwave, 0% on mini fridge and air fryer) entirely due to drag failures ($\delta_{\text{b}} < 0$). BARS-RL maintains high success across the entire $\rho$ range.
+          </p>
+          <figure class="figure-card">
+            <img src="static/images/fig7_support_rho.png" alt="Support arm necessity vs rho">
+            <figcaption><b>Figure 7:</b> Single-arm vs. BARS-RL success rate as a function of $\rho \in [0.75, 2.0]$.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="qa-card">
+        <h3 class="qa-q"><span class="qa-badge">Q3</span> Is a curriculum necessary, and why define it in terms of $\rho$?</h3>
+        <div class="qa-body">
+          <p class="qa-answer">
+            <b>A:</b> Without a curriculum, training fails completely (0.0% on every object) because the policy must discover coordinated pulling and pressing simultaneously from the start. Scheduling by opening resistance $F_{\text{res}}$ learns the task (68.6% avg.) but lags behind BARS-RL (83.5%) because the same $F_{\text{res}}$ corresponds to different $\rho$ values under randomized mass and friction. Organizing stages by $\rho$ directly measures how much support each episode requires.
+          </p>
+          <div>
+            <p class="qa-table-caption">Table 3: Effect of curriculum learning design ($\rho \ge 1.25$).</p>
+            <div class="table-card" style="margin: 0;">
+              <table>
+                <thead>
+                  <tr><th>Training</th><th>Microwave</th><th>Mini Fridge</th><th>Air Fryer</th><th>Avg.</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>w/o curriculum</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+                  <tr><td>$F_{\text{res}}$ curriculum</td><td>53.9<span class="std">&plusmn;4.8</span></td><td>64.2<span class="std">&plusmn;2.5</span></td><td>87.7<span class="std">&plusmn;6.6</span></td><td>68.6</td></tr>
+                  <tr class="row-ours"><td>BARS-RL</td><td>85.3<span class="std">&plusmn;2.0</span></td><td>68.4<span class="std">&plusmn;3.3</span></td><td>96.7<span class="std">&plusmn;0.6</span></td><td>83.5</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="qa-card">
+        <h3 class="qa-q"><span class="qa-badge">Q4</span> Does the base-slip cost matter?</h3>
+        <div class="qa-body">
+          <p class="qa-answer">
+            <b>A:</b> Yes. Removing only $c_{\text{base}}$ (while keeping $c_{\text{body}}$ and all other reward terms unchanged) drops the average success rate from <b>83.5%</b> to <b>59.9%</b> and increases variance across seeds on every object (most severely on mini fridge: 68.4% $\to$ 31.7%). Whereas $c_{\text{body}}$ responds only after the object body moves, $c_{\text{base}}$ directly penalizes force states approaching the base-slip boundary before displacement accumulates.
+          </p>
+          <div>
+            <p class="qa-table-caption">Table 4: Effect of the base-slip cost $c_{\text{base}}$ ($\rho \ge 1.25$).</p>
+            <div class="table-card" style="margin: 0;">
+              <table>
+                <thead>
+                  <tr><th>Method</th><th>Microwave</th><th>Mini Fridge</th><th>Air Fryer</th><th>Avg.</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>w/o $c_{\text{base}}$</td><td>61.8<span class="std">&plusmn;8.0</span></td><td>31.7<span class="std">&plusmn;7.6</span></td><td>86.2<span class="std">&plusmn;2.1</span></td><td>59.9</td></tr>
+                  <tr class="row-ours"><td>BARS-RL</td><td>85.3<span class="std">&plusmn;2.0</span></td><td>68.4<span class="std">&plusmn;3.3</span></td><td>96.7<span class="std">&plusmn;0.6</span></td><td>83.5</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="qa-card">
+        <h3 class="qa-q"><span class="qa-badge">Q5</span> Does BARS-RL apply to new objects without object-specific design?</h3>
+        <div class="qa-body">
+          <p class="qa-answer">
+            <b>A:</b> Yes. BARS-RL achieves over <b>92%</b> success in both $\rho$ ranges on two unseen ArtVIP objects&mdash;a cabinet with a prismatic drawer and an oven with a revolute door&mdash;with the reward, curriculum, and hyperparameters completely unchanged. Initial poses of both arms are computed directly from object geometry via the closed-form rules in Appendix D.1, without manual tuning.
+          </p>
+          <div>
+            <p class="qa-table-caption">Table 5: Evaluation on additional ArtVIP objects (3 seeds).</p>
+            <div class="table-card" style="margin: 0;">
+              <table>
+                <thead>
+                  <tr><th>Object</th><th>$\rho < 1.25$</th><th>$\rho \ge 1.25$</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="row-ours"><td>Cabinet (prismatic)</td><td>94.2<span class="std">&plusmn;1.1</span></td><td>92.7<span class="std">&plusmn;1.6</span></td></tr>
+                  <tr class="row-ours"><td>Oven (revolute)</td><td>96.6<span class="std">&plusmn;0.4</span></td><td>92.2<span class="std">&plusmn;1.2</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Citation -->
+<section id="bibtex" class="section">
+  <div class="container">
+    <h1 class="section-h1">Citation</h1>
+    <p class="section-lead">If you find BARS-RL useful in your research, please cite our ICLR 2027 paper:</p>
+    <div class="codebox-wrap">
+      <button class="copy-btn" type="button" id="copy-bibtex">Copy</button>
+<pre class="codebox-pre" id="bibtex-code">@inproceedings{kim2027barsrl,
+  title     = {BARS-RL: Bimanual Articulated-Object Manipulation under Resistance with Stabilization},
+  author    = {Kim, Minjae and Lee, Junhyeok and Prada, John and Jeong, Junhan and Park, Chanmi and Lee, Yongseok},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  BARS-RL &middot; ICLR 2027 &middot;
+  <a href="https://github.com/mjkim001130/barsrl" target="_blank" rel="noopener">GitHub Repository</a>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      });
+    }
+
+    const btn = document.getElementById("copy-bibtex");
+    const code = document.getElementById("bibtex-code");
+    if (btn && code) {
+      btn.addEventListener("click", function () {
+        navigator.clipboard.writeText(code.textContent).then(function () {
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1800);
+        });
+      });
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+ "appliance": "airfryer",
+ "start_joint_pos_rad": {
+  "left_joint1": 0.13773,
+  "left_joint2": 0.92586,
+  "left_joint3": -1.00213,
+  "left_joint4": -1.65869,
+  "left_joint5": -2.09673,
+  "left_joint6": 2.63018,
+  "left_joint7": 1.42109,
+  "right_joint1": -0.31044,
+  "right_joint2": 0.83702,
+  "right_joint3": 0.45769,
+  "right_joint4": -0.91676,
+  "right_joint5": 1.24001,
+  "right_joint6": 1.62108,
+  "right_joint7": -0.12175,
+  "left_hand_index_bend_joint": 0.0,
+  "left_hand_mid_joint1": 1.7271,
+  "left_hand_pinky_joint1": 1.7271,
+  "left_hand_ring_joint1": 1.7271,
+  "left_hand_thumb_bend_joint": 0.2617,
+  "left_hand_index_joint1": 1.7271,
+  "left_hand_mid_joint2": 0.0,
+  "left_hand_pinky_joint2": 0.0,
+  "left_hand_ring_joint2": 0.0,
+  "left_hand_thumb_rota_joint1": 0.5235,
+  "left_hand_index_joint2": 0.0,
+  "left_hand_thumb_rota_joint2": 0.8725
+ },
+ "appliance_origin_in_robot_root_m": [
+  -0.861,
+  0.1,
+  0.346357
+ ],
+ "placement": {
+  "front_gap": 0.02,
+  "center_y": 0.1
+ },
+ "front_offset_m": 0.241,
+ "table_top_z_in_robot_root_m": 0.1100000000000001,
+ "table_front_x_m": -0.6,
+ "base_spacing_m": 0.8,
+ "latch_release_N": 31.1,
+ "pull_cap_factor": 1.15,
+ "pull_cap_N": 35.765,
+ "support_press_cap_N": 40.0,
+ "wrench_scale_in_spec": {
+  "pull_dx": 35.765,
+  "support_dx": 40.0
+ },
+ "goal_range": [
+  0.065128,
+  0.207014
+ ],
+ "goal_unit": "m",
+ "success_drift_limit_m": 0.03,
+ "riser_height_m": 0.08
+}

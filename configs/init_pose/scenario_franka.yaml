@@ -1,0 +1,116 @@
+# Scenario of the initial-pose rules (paper App. D.1): robot + environment + appliances.
+# Read by bars/init_pose/scenario.py. All three blocks are required.
+#
+# The rules need more than the appliance: the hand's shape decides what "overhang" means, the arm bases decide
+# which side is reachable, and where the appliance stands decides whether any of it is in range. Kinematics,
+# masses and meshes come from the USD files named here; where each appliance stands is its `placement` in
+# configs/start_poses/<object>.json (bars.layout) unless a placement is passed on the command line.
+#
+# Asset paths are relative to `asset_root` (relative to this file); default: the repository's assets/.
+
+name: franka_bimanual
+
+# ===================================================================================================== ROBOT
+robot:
+  usd: robots/franka_bimanual/franka_bimanual.usda   # FR3 (left, task arm) + Panda (right, support arm)
+  stage_root: /World/envs/env_0/robot                 # where the articulation sits in the simulation stage
+  base_link: base                                     # shared base of both arms
+
+  support_hand:                          # the hand that presses down (Inspire RH56 FTP, right)
+    usd: robots/franka_bimanual/inspire_hand_right_ftp/inspire_hand_right_ftp.usd
+    palm_link: right_base_link
+    mu_palm: 0.5                         # mu_p: pads / palm on the appliance's top face
+    # datasheet limits, only used to report how hard the chosen pose presses per finger / pad
+    finger_passive_limit_N: 78.0         # 8 kg per finger
+    pad_range_N: [0.0, 30.0]             # each tactile sensor
+    n_pads: 12                           # pads that share the load (4 fingers x 3)
+    # Extra height the hand starts at, on top of the 0.7 mm its own shape already gives. The rules put the
+    # pads as close to touching as the geometry allows; the press controller pushes down from here.
+    safety_lift_mm: 1.0
+    fingers: [index, middle, ring, little]
+
+  support_arm:
+    base_link: right_link0
+    ee_link: right_base_link
+    joints: ["right_joint[1-7]"]          # Panda (FER)
+    shoulder_link: right_link1           # the coarse reach bound below is measured from here
+    # A plan-view prefilter only (IK decides reachability): 855 mm to the flange + the hand's length.
+    reach_m: 0.855
+    hand_extent_m: 0.25
+
+  task_arm:
+    base_link: left_link0
+    ee_link: left_hand_ee_link
+    joints: ["left_joint[1-7]"]           # FR3
+    # The reference grasp (handle_grasps.json) is the CLOSED hook. Start this far back from it, along the
+    # line from the bar out to the hand (the component along the bar removed).
+    safety_backoff_mm: 1.0
+    hand_links: ["left_hand_.*"]          # full-match regexes; frozen at the grasp's finger angles
+    # Where the bar sits relative to left_hand_ee_link once the hand closes on it (in front of the palm, near
+    # the base of the middle phalanges): the point the pull F_pull^max is applied at in eq. 10.
+    grasp_frame:
+      offset: [-0.005, -0.030, -0.085]
+
+# =============================================================================================== ENVIRONMENT
+environment:
+  gravity: 9.81
+  env_root: /World/envs/env_0
+  # Everything the arms must not pass through, by prim name under the env root (`object` = the appliance,
+  # `riser` = the 80 mm block the air fryer stands on; prims that do not exist in a task are skipped).
+  obstacles: [object, table, riser, mount_left, mount_right]
+  surface: worktop            # what the appliances stand on; mu_with_surface below is against this
+  spawn_yaw_deg: 90.0         # every appliance is spawned turned by this about +z (bars.sim.env_cfg)
+
+# =================================================================================================== OBJECTS
+# Values mirror bars/objects.py: mass_kg = *_TOTAL_MASS, mu_with_surface = *_MU_GROUND, release_N = *_RELEASE_N.
+# press_cap_N = the support arm's action scale of the training task (bars.sim.env_cfg support_dx.wrench_scale).
+objects:
+  microwave:
+    task: Bars-Microwave-v0
+    release_N: 38.0
+    press_cap_N: 40.0
+    usd: objects/microwave/navien_mwr1001mt/navien_mwr1001mt.usda
+    body_prim: E_body_3
+    part_prim: E_door_11
+    joint_prim: RevoluteJoint_microwave_3_left
+    handle_offset: [0.34, -0.057, 0.139]
+    mass_kg: 8.51
+    scale: [1.0, 1.0, 1.0]
+    mu_with_surface: 0.3
+
+  fridge:
+    task: Bars-Fridge-v0
+    release_N: 45.0
+    press_cap_N: 50.0
+    usd: objects/fridge/minibar/model_fridge_minibar_handle.usda
+    body_prim: E_EKET_Cabinet_with_door_brown_walnut_effect_35x35x35cm_2
+    part_prim: E_door_3
+    joint_prim: RevoluteJoint_middle
+    handle_offset: [0.370048, -0.057185, -0.030001]
+    mass_kg: 14.0
+    scale: [1.0, 1.0, 1.0]
+    mu_with_surface: 0.25
+
+  airfryer:
+    task: Bars-Airfryer-v0
+    release_N: 51.2
+    press_cap_N: 70.0
+    usd: objects/airfryer/bakingchamber/model_bakingchamber_handle.usda
+    body_prim: bakingChamber_E_body_1
+    part_prim: bakingChamber_E_basket_4
+    joint_prim: PrismaticJoint_bakingChamber
+    handle_offset: [-0.007598, -0.061977, -0.008951]
+    mass_kg: 4.4
+    scale: [0.859143, 1.327475, 0.999039]
+    mu_with_surface: 0.3
+
+# =================================================================================================== HANDLES
+# The printed bars the task hand knows, by their three box dimensions (m). An appliance's handle is measured
+# from its mesh and matched against these (within 10 mm); one reference grasp is stored per type.
+handles:
+  bar232:            # microwave and fridge
+    length: 0.232
+    section: [0.026, 0.064]
+  bar145:            # air fryer
+    length: 0.145
+    section: [0.026, 0.064]

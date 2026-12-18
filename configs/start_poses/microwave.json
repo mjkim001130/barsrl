@@ -1,0 +1,40 @@
+{
+  "object": "microwave",
+  "placement": {
+    "front_gap": 0.02,
+    "center_y": 0.0
+  },
+  "joint_pos": {
+    "left_joint1": -0.09554,
+    "left_joint2": 0.79927,
+    "left_joint3": -0.63042,
+    "left_joint4": -1.55604,
+    "left_joint5": -1.64537,
+    "left_joint6": 2.26656,
+    "left_joint7": 0.83304,
+    "right_joint1": -0.35307,
+    "right_joint2": 1.03593,
+    "right_joint3": 0.51925,
+    "right_joint4": -0.87766,
+    "right_joint5": 1.12726,
+    "right_joint6": 1.6212,
+    "right_joint7": -0.25185,
+    "left_hand_index_bend_joint": 0.0,
+    "left_hand_mid_joint1": 1.7271,
+    "left_hand_pinky_joint1": 1.7271,
+    "left_hand_ring_joint1": 1.7271,
+    "left_hand_thumb_bend_joint": 0.2617,
+    "left_hand_index_joint1": 1.7271,
+    "left_hand_mid_joint2": 0.0,
+    "left_hand_pinky_joint2": 0.0,
+    "left_hand_ring_joint2": 0.0,
+    "left_hand_thumb_rota_joint1": 0.1053,
+    "left_hand_index_joint2": 0.0,
+    "left_hand_thumb_rota_joint2": 0.05
+  },
+  "notes": [
+    "Rules of Appendix D.1 (support hand and arm feasibility, run r5), grasp: rotation +0 deg, slide +10 mm, stand-off 10 mm.",
+    "Pull hand then moved 15 mm closer onto the bar so the distal joints close in the warm-up (ee at (2.7, -45.0, 31.1) mm in the handle frame); thumb left open.",
+    "Support press at this pose: 36.2 N."
+  ]
+}

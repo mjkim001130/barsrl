@@ -1,0 +1,40 @@
+{
+  "object": "airfryer",
+  "placement": {
+    "front_gap": 0.02,
+    "center_y": 0.1
+  },
+  "joint_pos": {
+    "left_joint1": 0.26933,
+    "left_joint2": 1.40841,
+    "left_joint3": -1.45841,
+    "left_joint4": -1.52038,
+    "left_joint5": -1.8333,
+    "left_joint6": 3.03555,
+    "left_joint7": 1.66208,
+    "right_joint1": -0.93525,
+    "right_joint2": 0.86595,
+    "right_joint3": 1.40659,
+    "right_joint4": -1.5887,
+    "right_joint5": 0.87667,
+    "right_joint6": 2.4507,
+    "right_joint7": -0.21522,
+    "left_hand_index_bend_joint": 0.0,
+    "left_hand_mid_joint1": 1.62,
+    "left_hand_pinky_joint1": 1.62,
+    "left_hand_ring_joint1": 1.62,
+    "left_hand_thumb_bend_joint": 0.2617,
+    "left_hand_index_joint1": 1.62,
+    "left_hand_mid_joint2": 0.0,
+    "left_hand_pinky_joint2": 0.0,
+    "left_hand_ring_joint2": 0.0,
+    "left_hand_thumb_rota_joint1": 0.5235,
+    "left_hand_index_joint2": 0.0,
+    "left_hand_thumb_rota_joint2": 0.8725
+  },
+  "notes": [
+    "Rules of Appendix D.1 (run r6), grasp: rotation +20 deg, slide +0 mm, stand-off 15 mm.",
+    "Pull hand then moved 15 mm closer to the bar so the distal joints close in the warm-up; distal fingers opened to 1.62 rad so they do not start inside the handle.",
+    "Support press at this pose: 16.3 N. The air fryer stands on an 80 mm riser."
+  ]
+}

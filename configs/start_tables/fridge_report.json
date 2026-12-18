@@ -1,0 +1,97 @@
+{
+ "object": "fridge",
+ "parameters": {
+  "d_min_m": 0.02,
+  "sigma0": 0.05,
+  "eta_task": 0.85,
+  "eta_support": 0.9,
+  "F_pull_max_N": 51.74999999999999,
+  "F_press_max_N": 50.0,
+  "joint_margin_deg": 0.0
+ },
+ "nominal": {
+  "x": [
+   -0.9039999842643738,
+   -0.05999999865889549,
+   1.5707964611537464
+  ],
+  "valid": true,
+  "reasons": [],
+  "margins": {
+   "task_sigma_min": 0.1489415971183062,
+   "task_torque_ratio": 0.8068068291963724,
+   "task_r": 0.7784298902859541,
+   "task_phi": 2.2871594529733192,
+   "task_theta": -0.7163523973378254,
+   "support_sigma_min": 0.08032912199543289,
+   "support_torque_ratio": 0.4828740291361168,
+   "support_r": 0.7346025689100535,
+   "support_phi": 1.3727750042762032,
+   "support_theta": 0.11074926697264775,
+   "clearance": 0.02193744119268433,
+   "grasp_rotation_deg": 0.0
+  }
+ },
+ "H1": {
+  "holds": true,
+  "F_t_cells": 1229,
+  "F_s_cells": 1560
+ },
+ "H2": {
+  "holds": true,
+  "constructed": 3759
+ },
+ "H3": {
+  "holds": true,
+  "tested": 50,
+  "passed": 13,
+  "example": [
+   -0.9051604561769013,
+   -0.2977666768276519,
+   1.3268598812521377
+  ]
+ },
+ "table": {
+  "rows": 512,
+  "draws": 1937,
+  "half_widths": [
+   0.08,
+   0.08,
+   0.2617993877991494
+  ],
+  "x_range": [
+   [
+    -0.9613972892345697,
+    -0.13990610499887757,
+    1.3091695414648712
+   ],
+   [
+    -0.8266736506870728,
+    0.019818389265701244,
+    1.6056713629182857
+   ]
+  ],
+  "margins_min": {
+   "task_sigma_min": 0.12059510285089775,
+   "task_torque_ratio": 0.7944791799837728,
+   "task_r": 0.6234006453292618,
+   "task_phi": 1.8565468181247669,
+   "task_theta": -0.8112615215057901,
+   "support_sigma_min": 0.05026096814729575,
+   "support_torque_ratio": 0.2914772013628101,
+   "support_r": 0.5648896532522869,
+   "support_phi": 0.9218282646289948,
+   "support_theta": 0.0037656097519072063,
+   "clearance": 0.020013634598086374,
+   "grasp_rotation_deg": 0.0
+  }
+ },
+ "sim_check": {
+  "rounds": 10,
+  "num_envs": 256,
+  "rows_before": 512,
+  "rows_seen": 509,
+  "rows_failed": 64,
+  "rows_after": 448
+ }
+}

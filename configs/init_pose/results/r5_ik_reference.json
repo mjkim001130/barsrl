@@ -1,0 +1,56 @@
+{
+  "_comment": [
+    "Arm angles (rad) the env was reset to while the released planner runs were made (before their result",
+    "became the start pose). 4_plan.py --ik-reference resets the arms here before planning; cuRobo uses them as",
+    "the IK retract (null-space) configuration, so this reproduces those runs' IK. The fridge entry is the",
+    "neutral spawn posture (bars.robot_spec.READY) the env used for it then."
+  ],
+  "microwave": {
+    "left_joint1": 0.2317,
+    "left_joint2": 1.5551,
+    "left_joint3": -1.6117,
+    "left_joint4": -1.5565,
+    "left_joint5": -1.2472,
+    "left_joint6": 3.1859,
+    "left_joint7": 1.2318,
+    "right_joint1": 2.5059,
+    "right_joint2": -1.5327,
+    "right_joint3": -1.5028,
+    "right_joint4": -0.9413,
+    "right_joint5": -0.0337,
+    "right_joint6": 1.8764,
+    "right_joint7": 0.0811
+  },
+  "airfryer": {
+    "left_joint1": 0.0614,
+    "left_joint2": 0.8621,
+    "left_joint3": -0.7991,
+    "left_joint4": -1.6233,
+    "left_joint5": -1.5572,
+    "left_joint6": 2.3276,
+    "left_joint7": 0.8879,
+    "right_joint1": -0.9642,
+    "right_joint2": 1.0939,
+    "right_joint3": 1.5839,
+    "right_joint4": -1.6247,
+    "right_joint5": 0.4978,
+    "right_joint6": 2.5802,
+    "right_joint7": -0.0247
+  },
+  "fridge": {
+    "left_joint1": 0.0,
+    "left_joint2": -0.6,
+    "left_joint3": 0.0,
+    "left_joint4": -2.2,
+    "left_joint5": 0.0,
+    "left_joint6": 1.8,
+    "left_joint7": 0.0,
+    "right_joint1": 0.0,
+    "right_joint2": -0.6,
+    "right_joint3": 0.0,
+    "right_joint4": -2.2,
+    "right_joint5": 0.0,
+    "right_joint6": 1.8,
+    "right_joint7": 0.0
+  }
+}

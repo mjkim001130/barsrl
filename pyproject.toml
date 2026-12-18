@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bars"
+version = "1.0.0"
+description = "BARS-RL: bimanual opening of free-standing appliances (Isaac Lab training, initial-pose rules, real Franka deployment)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+# Simulation (bars.sim): Isaac Sim 5.1 + Isaac Lab 2.3 are installed separately (docs/installation.md);
+# they bring torch, gymnasium and hydra.
+sim = ["rsl-rl-lib==5.0.1", "tensorboard", "imageio[ffmpeg]"]
+wandb = ["wandb"]
+# Initial-pose rules (bars.init_pose): mesh geometry and plots; the IK stage also needs cuRobo (docs/installation.md).
+init_pose = ["scipy", "trimesh", "rtree", "pyyaml", "matplotlib"]
+# Real robot (bars.real): policy runner, hand drivers, tracker, calibration tools.
+real = ["torch", "pyserial", "scipy", "matplotlib", "opencv-python", "pyrealsense2", "pupil-apriltags"]
+
+[tool.setuptools.packages.find]
+include = ["bars*"]

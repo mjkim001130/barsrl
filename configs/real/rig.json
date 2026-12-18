@@ -1,0 +1,484 @@
+{
+ "_note": "Real-rig settings for bars.real (runner, go_start, test_deploy, hand tools). The deploy package (policies/<task>/deploy_spec.json) is the authority for frames, start pose, action scales, OSC kp and force axes; this file supplies the network ports, the remaining controller gains, the safety limits, the tracker ports and the hand serial ports. Numbers are the ones used in the 2026-11-14/15 runs.",
+ "_frames_note": "arms.*.F_T_ee / F_T_wrist and appliances.*.start_q describe an earlier hand mounting rolled 180 deg about the flange (see _frames_source); the released policies were trained with roll 0. The runner only compares them with the spec and prints 'FRAME:' lines (spec values are used). T_root_base and door_frame match the spec.",
+ "appliance": "microwave",
+ "layout": {
+  "table_top_m": 0.81,
+  "mount_top_m": 0.7,
+  "base_spacing_m": 0.8,
+  "base_line_to_table_front_m": 0.6,
+  "table_depth_m": 0.75,
+  "table_width_m": 1.2,
+  "placement": {
+   "microwave": {
+    "front_gap": 0.02,
+    "center_y": 0.0
+   },
+   "fridge": {
+    "front_gap": 0.02,
+    "center_y": -0.06
+   },
+   "airfryer": {
+    "front_gap": 0.02,
+    "center_y": 0.1
+   }
+  },
+  "airfryer_riser_m": 0.08
+ },
+ "appliances": {
+  "microwave": {
+   "joint": "revolute",
+   "release_N": 38.0,
+   "release_provisional": true,
+   "mass_kg": 8.51,
+   "mass_scale_range": [
+    0.85,
+    1.15
+   ],
+   "mu_ground": 0.3,
+   "mu_ground_range": [
+    0.15,
+    0.6
+   ],
+   "support_press_N": 40.0,
+   "pull_cap_N": 43.7,
+   "goal_range": [
+    25.0,
+    80.0
+   ],
+   "goal_tol": 5.0,
+   "goal_unit": "deg",
+   "drift_tol_m": 0.03,
+   "open_sign": -1,
+   "start_q": {
+    "pull": [
+     -0.09554,
+     0.79927,
+     -0.63042,
+     -1.55604,
+     -1.64537,
+     2.26656,
+     -2.30855
+    ],
+    "support": [
+     -0.35307,
+     1.03593,
+     0.51925,
+     -0.87766,
+     1.12726,
+     1.6212,
+     -0.25185
+    ]
+   },
+   "pull_hand_q": {
+    "left_hand_index_bend_joint": 0.0,
+    "left_hand_mid_joint1": 1.7271,
+    "left_hand_pinky_joint1": 1.7271,
+    "left_hand_ring_joint1": 1.7271,
+    "left_hand_thumb_bend_joint": 0.2617,
+    "left_hand_index_joint1": 1.7271,
+    "left_hand_mid_joint2": 0.0,
+    "left_hand_pinky_joint2": 0.0,
+    "left_hand_ring_joint2": 0.0,
+    "left_hand_thumb_rota_joint1": 0.1053,
+    "left_hand_index_joint2": 0.0,
+    "left_hand_thumb_rota_joint2": 0.05
+   },
+   "door_frame": {
+    "R_closed_root": [
+     [
+      0,
+      -1,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "axis_root": [
+     0,
+     0,
+     -1
+    ],
+    "joint": "revolute",
+    "open_sign": 1,
+    "note": "door frame = object frame turned 90 deg (spawn yaw); pull axis (0,-1,0) in the door frame = +x of the bench at closed"
+   }
+  },
+  "airfryer": {
+   "joint": "prismatic",
+   "release_N": 51.2,
+   "release_provisional": false,
+   "mass_kg": 4.4,
+   "mass_scale_range": [
+    0.85,
+    1.15
+   ],
+   "mu_ground": 0.3,
+   "mu_ground_range": [
+    0.15,
+    0.6
+   ],
+   "support_press_N": 40.0,
+   "pull_cap_N": 58.88,
+   "goal_range": [
+    65.128,
+    207.014
+   ],
+   "goal_tol": 13.0256,
+   "goal_unit": "mm",
+   "drift_tol_m": 0.03,
+   "open_sign": -1,
+   "start_q": {
+    "pull": [
+     0.28819,
+     1.38652,
+     -1.44237,
+     -1.56099,
+     -1.95892,
+     3.01156,
+     -1.37323
+    ],
+    "support": [
+     -0.93525,
+     0.86595,
+     1.40659,
+     -1.5887,
+     0.87667,
+     2.4507,
+     -0.21522
+    ]
+   },
+   "pull_hand_q": {
+    "left_hand_index_bend_joint": 0.0,
+    "left_hand_mid_joint1": 1.62,
+    "left_hand_pinky_joint1": 1.62,
+    "left_hand_ring_joint1": 1.62,
+    "left_hand_thumb_bend_joint": 0.2617,
+    "left_hand_index_joint1": 1.62,
+    "left_hand_mid_joint2": 0.0,
+    "left_hand_pinky_joint2": 0.0,
+    "left_hand_ring_joint2": 0.0,
+    "left_hand_thumb_rota_joint1": 0.5235,
+    "left_hand_index_joint2": 0.0,
+    "left_hand_thumb_rota_joint2": 0.8725
+   },
+   "door_frame": {
+    "R_closed_root": [
+     [
+      0,
+      -1,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "axis_root": [
+     1,
+     0,
+     0
+    ],
+    "joint": "prismatic",
+    "open_sign": 1
+   }
+  }
+ },
+ "arms": {
+  "pull": {
+   "robot": "fr3",
+   "hand": "xhand",
+   "ip": "",
+   "_ip_note": "host where this arm's bars_arm_server runs (empty = this PC). The robot's own IP is given to bars_arm_server on its command line.",
+   "robot_ip": "",
+   "_robot_ip_note": "the FR3's FCI address (<FR3_IP>); only read by scripts/real/preflight.sh",
+   "cmd_port": 50111,
+   "state_port": 50110,
+   "T_root_base": [
+    [
+     -1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0,
+     -0.4
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "F_T_ee": [
+    [
+     -0.000796,
+     0.999998,
+     0.001593,
+     -0.000104
+    ],
+    [
+     1.0,
+     0.000796,
+     1e-06,
+     -0.0
+    ],
+    [
+     -0.0,
+     0.001593,
+     -0.999999,
+     0.09
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "F_T_wrist": [
+    [
+     -0.000796,
+     0.999998,
+     0.001593,
+     0.0
+    ],
+    [
+     1.0,
+     0.000796,
+     1e-06,
+     0.0
+    ],
+    [
+     -0.0,
+     0.001593,
+     -0.999999,
+     0.025
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "ee_body": "left_hand_ee_link",
+   "wrist_body": "left_hand_link",
+   "task_frame": "door",
+   "osc": {
+    "kp": [
+     300.0,
+     300.0,
+     300.0,
+     80.0,
+     80.0,
+     80.0
+    ],
+    "zeta": 1.0,
+    "force_axis_task": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "force_gain": 0.1,
+    "position_scale": 0.01,
+    "orientation_scale": 0.03,
+    "null_kp": 10.0,
+    "null_zeta": 1.0,
+    "joint_damping": 5.0
+   },
+   "tau_limit": [
+    80,
+    80,
+    80,
+    80,
+    10,
+    10,
+    10
+   ]
+  },
+  "support": {
+   "robot": "panda",
+   "hand": "inspire",
+   "ip": "",
+   "_ip_note": "host where this arm's bars_arm_server runs (empty = this PC). The robot's own IP is given to bars_arm_server on its command line.",
+   "robot_ip": "",
+   "_robot_ip_note": "the Panda's FCI address (<PANDA_IP>); only read by scripts/real/preflight.sh",
+   "cmd_port": 50113,
+   "state_port": 50112,
+   "T_root_base": [
+    [
+     -1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0.4
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "F_T_ee": [
+    [
+     1.0,
+     -0.0,
+     -0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -0.0,
+     1.0,
+     0.012
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "F_T_wrist": [
+    [
+     1.0,
+     -0.0,
+     -0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -0.0,
+     1.0,
+     0.012
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "ee_body": "right_base_link",
+   "wrist_body": "right_base_link",
+   "task_frame": "ee",
+   "osc": {
+    "kp": [
+     500.0,
+     500.0,
+     500.0,
+     80.0,
+     80.0,
+     80.0
+    ],
+    "zeta": 1.0,
+    "force_axis_task": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "force_gain": 0.1,
+    "position_scale": 0.005,
+    "orientation_scale": 0.015,
+    "null_kp": 10.0,
+    "null_zeta": 1.0,
+    "joint_damping": 5.0
+   },
+   "tau_limit": [
+    80,
+    80,
+    80,
+    80,
+    10,
+    10,
+    10
+   ]
+  }
+ },
+ "feedback_mode": 0,
+ "feedback_note": "0 = the OSC force axis runs open loop (command 1.1 x F, as in the sim when its OSC ee body has no contact). Not read by the runner, which always sends feedback 0; the spec's ee_contact_share tells how often the sim's ee body touched (the runner warns above 5 %).",
+ "sim_noise": {
+  "pull_wrist_ft": 1.0,
+  "pull_tactile": 0.2,
+  "support_wrist_ft": 1.0,
+  "support_tactile": 0.5,
+  "ft_average_s": 0.1
+ },
+ "tracker": {
+  "port": 50120,
+  "reset_host": "127.0.0.1",
+  "reset_port": 50121
+ },
+ "safety": {
+  "f_stop_N": 80.0,
+  "v_stop_mps": 0.6,
+  "watchdog_s": 0.2,
+  "move_max_vel": 0.15
+ },
+ "_frames_source": "F_T_ee, F_T_wrist from assets/usd/franka_bimanual_roll180.usda; door frames from the appliance USDs (no simulator run)",
+ "ft_estimator": {
+  "mode": 1,
+  "cutoff_hz": 5.0,
+  "note": "1 = generalized momentum observer on tau_J (cpp/momentum_observer.hpp), same law in the simulator; 0 = libfranka tau_ext_hat_filtered"
+ },
+ "hands": {
+  "_note": "serial port of each hand. Prefer the stable /dev/serial/by-id/usb-FTDI_..._<SERIAL>-if00-port0 path (ls /dev/serial/by-id/): /dev/ttyUSB<n> numbers follow the plug-in order. Baud rates and ids are fixed in bars/real/hands.py (XHand RS485 3 Mbps, hand id 0; Inspire Modbus RTU 921600 bps, id 1).",
+  "pull": {
+   "hand": "xhand",
+   "port": "/dev/ttyUSB1"
+  },
+  "support": {
+   "hand": "inspire",
+   "port": "/dev/ttyUSB0"
+  }
+ }
+}

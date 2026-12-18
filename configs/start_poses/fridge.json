@@ -1,0 +1,40 @@
+{
+  "object": "fridge",
+  "placement": {
+    "front_gap": 0.02,
+    "center_y": -0.06
+  },
+  "joint_pos": {
+    "left_joint1": -0.05193,
+    "left_joint2": 0.72117,
+    "left_joint3": -0.66056,
+    "left_joint4": -1.57558,
+    "left_joint5": -1.61819,
+    "left_joint6": 2.2685,
+    "left_joint7": 0.75387,
+    "right_joint1": -0.41725,
+    "right_joint2": 0.68033,
+    "right_joint3": 0.68752,
+    "right_joint4": -0.99929,
+    "right_joint5": 1.15736,
+    "right_joint6": 1.8039,
+    "right_joint7": 0.0119,
+    "left_hand_index_bend_joint": 0.0,
+    "left_hand_mid_joint1": 1.7271,
+    "left_hand_pinky_joint1": 1.7271,
+    "left_hand_ring_joint1": 1.7271,
+    "left_hand_thumb_bend_joint": 0.2617,
+    "left_hand_index_joint1": 1.7271,
+    "left_hand_mid_joint2": 0.0,
+    "left_hand_pinky_joint2": 0.0,
+    "left_hand_ring_joint2": 0.0,
+    "left_hand_thumb_rota_joint1": 0.1053,
+    "left_hand_index_joint2": 0.0,
+    "left_hand_thumb_rota_joint2": 0.05
+  },
+  "notes": [
+    "Rules of Appendix D.1 (run r5), grasp: rotation +20 deg, slide -10 mm, stand-off 10 mm.",
+    "Pull arm then given the RB5 hand orientation, 11 mm closer to the bar (the thumb reaches the bar).",
+    "Not reachable for the support hand on the real bench (its top is 0.6 m above the robot root); simulation only."
+  ]
+}
