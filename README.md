@@ -1,6 +1,6 @@
 # BARS-RL
 
-**Accepted to ICLR 2027** | [Project Page](https://mjkim001130.github.io/barsrl/) | [Paper (PDF)](docs/static/bars_rl_iclr2027.pdf)
+**Accepted to ICLR 2027** | [Project Page](https://mjkim001130.github.io/barsrl/) | [Paper (PDF)](https://mjkim001130.github.io/data/bars-rl.pdf)
 
 Code for **BARS-RL: Bimanual Articulated-Object Manipulation under Resistance with Stabilization**: a task hand pulls the handle of a door or
 drawer while a support hand presses on the appliance so that it does not slide. This repository holds the
