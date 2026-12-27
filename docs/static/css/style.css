@@ -266,7 +266,7 @@ a:hover {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   max-width: 840px;
-  margin: 0 auto 28px;
+  margin: 0 auto;
 }
 
 .stat-card {
@@ -288,33 +288,6 @@ a:hover {
   font-size: 14px;
   color: var(--fg-secondary);
   margin-top: 3px;
-}
-
-/* Teaser Frame */
-.teaser-card {
-  max-width: 840px;
-  margin: 0 auto;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-}
-
-.teaser-card video {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: #000000;
-}
-
-.teaser-caption {
-  padding: 12px 18px;
-  font-size: 15px;
-  color: var(--fg-secondary);
-  text-align: left;
-  background: var(--bg-tint);
-  border-top: 1px solid var(--border);
 }
 
 /* Section Headers */
@@ -591,10 +564,6 @@ thead th:first-child {
   text-align: left;
 }
 
-thead th.group-head {
-  text-align: center;
-}
-
 tbody td {
   padding: 7px 11px;
   text-align: right;
@@ -612,20 +581,10 @@ tbody tr:last-child td {
   border-bottom: none;
 }
 
-tbody tr.row-sep td {
-  border-top: 1.5px solid var(--border);
-}
-
 tbody tr.row-ours td {
   background: #f3edfc;
   font-weight: 700;
   color: var(--accent-dark);
-}
-
-tbody tr.row-oracle td {
-  border-top: 1.5px solid var(--border);
-  color: var(--muted);
-  font-style: italic;
 }
 
 .std {
@@ -767,4 +726,14 @@ footer {
   .section-h1 {
     font-size: 30px;
   }
+}
+
+
+.section-h2.spaced {
+  margin-top: 44px;
+}
+
+/* Keep anchored headings clear of the sticky topbar */
+.section {
+  scroll-margin-top: 48px;
 }
